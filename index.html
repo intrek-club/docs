@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-platform="mobile">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InTrek Club — Community Guidelines &amp; Discord 101</title>
+  <meta name="description"
+    content="Community guidelines and simple mobile-first Discord onboarding guide for InTrek Club members.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="discord-theme.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    (() => {
+      const t = new URLSearchParams(window.location.search).get('t');
+      const mq = window.matchMedia('(prefers-color-scheme: light)');
+      const override = t === 'l' ? 'light' : (t === 'd' ? 'dark' : null);
+      const apply = () => {
+        document.documentElement.dataset.theme = override || (mq.matches ? 'light' : 'dark');
+      };
+      apply();
+      if (!override && mq.addEventListener) {
+        mq.addEventListener('change', apply);
+      }
+    })();
+  </script>
+</head>
+
+<body>
+  <!-- Sticky Top Pill Bar -->
+  <nav class="pill-nav" aria-label="Guide tabs">
+    <div class="pill-nav-inner">
+      <div class="page-tabs-scroll" role="tablist">
+        <button class="page-tab is-active" type="button" role="tab" aria-selected="true" data-tab="guidelines">Community
+          Guidelines</button>
+        <button class="page-tab" type="button" role="tab" aria-selected="false" data-tab="discord-101">Discord
+          101</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- =====================================================================
+         TAB 1: COMMUNITY GUIDELINES
+         ===================================================================== -->
+    <div class="tab-panel is-active" data-panel="guidelines" role="tabpanel">
+      <div class="terms-card">
+        <ul class="clean-list">
+          <li>I understand that InTrek Club exists to bring together people to promote mindful trekking.</li>
+          <li>I agree to follow the philosophy of mindful trekking and promote mindful trekking.</li>
+          <li>I agree to use the community space for the purpose intended and not for any commercial gain.</li>
+          <li>I agree to actively and respectfully participate in discourse and debates.</li>
+          <li>Not following these norms can result in me being removed from the community.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         TAB 2: DISCORD 101 (Accordion — All Items Collapsed by Default)
+         ===================================================================== -->
+    <div class="tab-panel" data-panel="discord-101" role="tabpanel">
+      <div class="accordion-kicker">How to...</div>
+      <div class="accordion-list" id="discord-accordion">
+        <!-- Get verified -->
+        <details class="accordion-item">
+          <summary class="accordion-summary">
+            <span class="accordion-title">Get verified</span>
+            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+
+          <div class="accordion-body">
+            <div class="steps-list">
+              <article class="step-card">
+                <div class="step-body">
+                  <h3>Join the invite link</h3>
+                  <p>Open the invite link, install Discord, and pick a username.</p>
+                </div>
+              </article>
+
+              <div class="step-arrow" aria-hidden="true">↓</div>
+
+              <article class="step-card">
+                <div class="step-body">
+                  <h3>Land in <span class="in-mention">#👋-start-here</span></h3>
+                  <p>Everything else stays hidden until you verify—that’s normal.</p>
+                </div>
+              </article>
+
+              <div class="step-arrow" aria-hidden="true">↓</div>
+
+              <article class="step-card">
+                <div class="step-body">
+                  <h3>Tap <strong>Verify Registration</strong></h3>
+                  <p>Enter your <strong>Registered Email Address</strong>, pick your <strong>State / Region</strong>,
+                    and check <strong>I have read and agree</strong> under Terms &amp; Conditions.</p>
+                </div>
+              </article>
+
+              <div class="step-arrow" aria-hidden="true">↓</div>
+
+              <article class="step-card">
+                <div class="step-body">
+                  <h3>Jump into your zone</h3>
+                  <p><span class="in-mention">#👋-start-here</span> disappears and your region unlocks automatically.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="dc-preview verify-preview">
+              <div class="dc-preview-bar">
+                <span><strong>Bot Preview</strong> · <span class="dc-mention">#👋-start-here</span></span>
+              </div>
+              <div class="preview-tabs" role="tablist" aria-label="Bot flow preview">
+                <button class="preview-tab is-active" type="button" data-bot-view="lobby">Verify</button>
+                <button class="preview-tab" type="button" data-bot-view="notfound">Email Not Found?</button>
+                <button class="preview-tab" type="button" data-bot-view="unlocked">Unlocked</button>
+              </div>
+              <div id="bot-preview-body"></div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Switch channels -->
+        <details class="accordion-item">
+          <summary class="accordion-summary">
+            <span class="accordion-title">Switch channels</span>
+            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+
+          <div class="accordion-body">
+            <div class="platform-switch" role="group" aria-label="Choose device">
+              <button class="platform-btn is-active" type="button" data-set-platform="mobile"
+                aria-pressed="true">Mobile</button>
+              <button class="platform-btn" type="button" data-set-platform="desktop"
+                aria-pressed="false">Desktop</button>
+            </div>
+
+            <div class="grid-2 mobile-align" data-platform-view="mobile">
+              <div>
+                <div class="tip-callout">
+                  Tap <strong><span class="in-mention">←</span> at the top-left</strong> or <strong>swipe right from the
+                    middle of the screen</strong>.
+                </div>
+                <p class="accordion-lead">
+                  Swiping from the <strong>very left edge</strong> triggers your phone’s OS Back gesture instead. Try
+                  tapping <code>←</code> or swiping the green box!
+                </p>
+              </div>
+
+              <div>
+                <div class="phone-frame">
+                  <div class="phone-screen" id="phone-sim">
+                    <div class="phone-drawer">
+                      <div class="dc-server-header">
+                        <span>⛰️ InTrek Club</span>
+                        <button id="phone-close-drawer" class="phone-close-btn" type="button"
+                          aria-label="Close">✕</button>
+                      </div>
+                      <div class="dc-category">▾ SOUTH</div>
+                      <ul class="dc-channel-list">
+                        <li class="dc-channel"><span class="dc-channel-hash">#</span><span>📣-announcements</span></li>
+                        <li><button type="button" id="phone-general-btn" class="dc-channel is-active"><span
+                              class="dc-channel-hash">#</span><span>💬-general</span></button></li>
+                        <li class="dc-channel"><span class="dc-channel-hash">#</span><span>bangalore</span></li>
+                        <li class="dc-channel"><span class="dc-channel-hash">#</span><span>chennai</span></li>
+                        <li class="dc-channel"><span class="dc-channel-hash">#</span><span>hyderabad</span></li>
+                      </ul>
+                    </div>
+
+                    <div class="phone-chat" id="phone-chat-surface">
+                      <div class="phone-topbar">
+                        <button class="phone-back-btn" id="phone-back-btn" type="button"
+                          aria-label="Open channels">←</button>
+                        <div class="phone-channel-title"># 💬-general</div>
+                      </div>
+
+                      <div class="phone-chat-body">
+                        <div class="edge-danger-zone" id="phone-edge-zone" title="Edge triggers OS Back"></div>
+                        <div class="swipe-zone-hint" id="phone-middle-zone">
+                          <strong>Swipe right here →</strong>
+                          <div class="swipe-zone-sub">From the middle of the screen</div>
+                        </div>
+                        <div class="phone-status-toast" id="phone-toast">
+                          Tap <strong>←</strong>, swipe the green box, or tap the red edge.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" data-platform-view="desktop">
+              <ul class="clean-list">
+                <li>Your channel list stays visible in the <strong>left sidebar</strong> at all times.</li>
+                <li>Click any <code>#</code> channel (such as <span class="in-mention">#📣-announcements</span> or <span
+                    class="in-mention">#💬-general</span>) to jump straight in.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- Find your Discord username -->
+        <details class="accordion-item">
+          <summary class="accordion-summary">
+            <span class="accordion-title">Find your Discord username</span>
+            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+
+          <div class="accordion-body">
+            <p class="accordion-lead">
+              Your <strong>Display Name</strong> can have spaces, while your <strong>@username</strong> is your unique
+              handle (no spaces, e.g. <code>@upayan_the_great</code>).
+            </p>
+
+            <div class="platform-switch" role="group" aria-label="Choose device">
+              <button class="platform-btn is-active" type="button" data-set-platform="mobile"
+                aria-pressed="true">Mobile</button>
+              <button class="platform-btn" type="button" data-set-platform="desktop"
+                aria-pressed="false">Desktop</button>
+            </div>
+
+            <div class="card" data-platform-view="mobile">
+              <ul class="clean-list">
+                <li>Tap your <strong>You</strong> (profile) icon in the bottom-right corner.</li>
+                <li>Your <strong>@username</strong> appears right under your display name.</li>
+                <li>Tap it (or <strong>⋯ → Copy Username</strong>) to copy.</li>
+              </ul>
+            </div>
+
+            <div class="card" data-platform-view="desktop">
+              <ul class="clean-list">
+                <li>Look at the <strong>bottom-left corner</strong> of Discord.</li>
+                <li>Click your profile bar to open your mini card.</li>
+                <li>Click your <strong>@username</strong> to copy it directly.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- Change your server nickname -->
+        <details class="accordion-item">
+          <summary class="accordion-summary">
+            <span class="accordion-title">Change your server nickname</span>
+            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </summary>
+
+          <div class="accordion-body">
+            <p class="accordion-lead">
+              Updates how your name appears in <strong>InTrek Club</strong> without changing your name on other servers.
+            </p>
+
+            <div class="platform-switch" role="group" aria-label="Choose device">
+              <button class="platform-btn is-active" type="button" data-set-platform="mobile"
+                aria-pressed="true">Mobile</button>
+              <button class="platform-btn" type="button" data-set-platform="desktop"
+                aria-pressed="false">Desktop</button>
+            </div>
+
+            <div class="card" data-platform-view="mobile">
+              <ul class="clean-list">
+                <li>Tap your own name/avatar in a chat (or open the server header → <strong>Edit Per-Server
+                    Profile</strong>).</li>
+                <li>Enter your <strong>Nickname</strong> and tap <strong>Save</strong>.</li>
+                <li><strong>Quick shortcut:</strong> Type <code>/nick</code> in any chat channel, enter your new name,
+                  and send.</li>
+              </ul>
+            </div>
+
+            <div class="card" data-platform-view="desktop">
+              <ul class="clean-list">
+                <li>Right-click your name in the member list (or click <strong>InTrek Club</strong> at top-left →
+                  <strong>Edit Per-Server Profile</strong>).
+                </li>
+                <li>Enter your <strong>Nickname</strong> and click <strong>Save Changes</strong>.</li>
+                <li><strong>Quick shortcut:</strong> Type <code>/nick</code> in any chat channel, enter your new name,
+                  and press Enter.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

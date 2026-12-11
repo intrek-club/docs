@@ -1,0 +1,460 @@
+/* ==========================================================================
+   InTrek Club — Discord Brand & Ash UI Design System
+   --------------------------------------------------------------------------
+   - Official Corebook Brand Palette:
+     Core:      Blurple (#5865F2), Light Blurple (#E0E3FF),
+                White (#FFFFFF), Black (#000000), Dark (#1F1F1F)
+     Secondary: Green (#35ED7E), Pink (#FF4CD2), Light Green (#C8FFEF),
+                Light Pink (#F5C9FF), Dark Blurple (#19175C),
+                Dark Green (#002920), Dark Pink (#381F2C)
+   - Strict 8px Grid for spacing & typography (8 / 16 / 24 / 32)
+   ========================================================================== */
+
+:root {
+  /* 8px Grid Tokens */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  --fs-12: 12px;
+  --fs-14: 14px;
+  --fs-16: 16px;
+  --fs-24: 24px;
+  --fs-32: 32px;
+
+  --lh-16: 16px;
+  --lh-20: 20px;
+  --lh-24: 24px;
+  --lh-32: 32px;
+  --lh-40: 40px;
+
+  /* Primary Brand Accent (#EFB71A) & Discord Corebook Tokens */
+  --dc-blurple: #EFB71A;
+  --dc-blurple-hover: #D9A310;
+  --dc-blurple-active: #C2900B;
+  --dc-blurple-light: #FDF0C4;
+  --dc-blurple-dark: #5C4300;
+  --dc-on-primary: #111214;
+
+  --dc-green: #35ED7E;
+  --dc-green-light: #C8FFEF;
+  --dc-green-dark: #002920;
+
+  --dc-pink: #FF4CD2;
+  --dc-pink-light: #F5C9FF;
+  --dc-pink-dark: #381F2C;
+
+  --dc-dark: #1F1F1F;
+  --dc-yellow: #FEE75C;
+  --dc-red: #DA373C;
+
+  /* In-App "Dark" Surface Hierarchy (Deeper Charcoal Refresh) */
+  --dc-surface-rail: #121215;
+  --dc-surface-sidebar: #202126;
+  --dc-surface-chat: #1A1A1E;
+  --dc-surface-elevated: #2B2D34;
+  --dc-surface-floating: #0E0E10;
+  --dc-surface-hover: rgba(255, 255, 255, 0.06);
+  --dc-surface-active: rgba(255, 255, 255, 0.11);
+
+  /* Text Tokens */
+  --dc-text-strong: #F3F4F6;
+  --dc-text-normal: #DFE1E6;
+  --dc-text-muted: #9A9CA5;
+  --dc-text-faint: #6F727C;
+  --dc-text-link: #3BA5FF;
+
+  /* Borders & Hairlines */
+  --dc-border-subtle: rgba(255, 255, 255, 0.09);
+  --dc-border-strong: rgba(255, 255, 255, 0.15);
+
+  /* Button Semantic Fills */
+  --dc-btn-primary: var(--dc-blurple);
+  --dc-btn-primary-hover: var(--dc-blurple-hover);
+  --dc-btn-secondary: #383A42;
+  --dc-btn-secondary-hover: #484B54;
+  --dc-btn-success: #248046;
+  --dc-btn-success-hover: #1A6334;
+  --dc-btn-danger: #DA373C;
+  --dc-btn-danger-hover: #A12828;
+
+  /* Mentions & Semantic Panels */
+  --dc-mention-bg: rgba(239, 183, 26, 0.18);
+  --dc-mention-bg-hover: rgba(239, 183, 26, 0.32);
+  --dc-mention-text: #FBE393;
+
+  --dc-panel-warn-bg: rgba(56, 31, 44, 0.42);
+  --dc-panel-warn-border: rgba(218, 55, 60, 0.45);
+  --dc-panel-good-bg: rgba(0, 41, 32, 0.48);
+  --dc-panel-good-border: rgba(53, 237, 126, 0.42);
+  --dc-panel-tip-bg: rgba(239, 183, 26, 0.1);
+
+  --dc-shadow-elevated: 0 16px 32px rgba(0, 0, 0, 0.48);
+}
+
+/* Light Theme (driven by system setting or ?t=l override) */
+:root[data-theme="light"] {
+  --dc-surface-rail: #E3E5E8;
+  --dc-surface-sidebar: #F2F3F5;
+  --dc-surface-chat: #FFFFFF;
+  --dc-surface-elevated: #EBEDEF;
+  --dc-surface-floating: #F2F3F5;
+  --dc-surface-hover: rgba(116, 127, 141, 0.14);
+  --dc-surface-active: rgba(116, 127, 141, 0.24);
+
+  --dc-text-strong: #060607;
+  --dc-text-normal: #313338;
+  --dc-text-muted: #5C5E66;
+  --dc-text-faint: #80848E;
+  --dc-text-link: #006CE7;
+
+  --dc-border-subtle: rgba(0, 0, 0, 0.08);
+  --dc-border-strong: rgba(0, 0, 0, 0.16);
+
+  --dc-btn-secondary: #6D6F78;
+  --dc-btn-secondary-hover: #5C5E66;
+
+  --dc-mention-bg: rgba(239, 183, 26, 0.24);
+  --dc-mention-bg-hover: rgba(239, 183, 26, 0.4);
+  --dc-mention-text: #7A5900;
+
+  --dc-panel-warn-bg: #FFF1F2;
+  --dc-panel-warn-border: rgba(218, 55, 60, 0.32);
+  --dc-panel-good-bg: #ECFDF3;
+  --dc-panel-good-border: rgba(36, 128, 70, 0.35);
+  --dc-panel-tip-bg: #FEF6DA;
+
+  --dc-shadow-elevated: 0 16px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* ==========================================================================
+   Shared Discord UI Components (Strict 8px Grid)
+   ========================================================================== */
+
+.dc-preview {
+  background: var(--dc-surface-chat);
+  color: var(--dc-text-normal);
+  border-radius: var(--space-8);
+  border: 1px solid var(--dc-border-strong);
+  overflow: hidden;
+  box-shadow: var(--dc-shadow-elevated);
+  text-align: left;
+}
+
+.dc-preview-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  background: var(--dc-surface-rail);
+  border-bottom: 1px solid var(--dc-border-subtle);
+  font-size: var(--fs-14);
+  line-height: var(--lh-20);
+  color: var(--dc-text-muted);
+}
+
+.dc-preview-bar strong {
+  color: var(--dc-text-strong);
+  font-weight: 600;
+}
+
+/* Inline Channel / Role Mentions */
+.dc-mention,
+.in-mention {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-8);
+  border-radius: 4px;
+  background: var(--dc-mention-bg);
+  color: var(--dc-mention-text);
+  font-weight: 600;
+  font-size: var(--fs-14);
+  line-height: var(--lh-20);
+  white-space: nowrap;
+}
+
+/* Native-style Discord Buttons */
+.dc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  min-height: 40px;
+  border: none;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: var(--fs-14);
+  line-height: var(--lh-20);
+  font-weight: 600;
+  color: #FFFFFF;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+}
+
+.dc-btn:not(.dc-btn-static):hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.dc-btn.dc-btn-static {
+  cursor: default;
+  user-select: none;
+}
+
+.dc-btn-primary {
+  background: var(--dc-btn-primary);
+  color: var(--dc-on-primary);
+}
+
+.dc-btn-primary:not(.dc-btn-static):hover {
+  background: var(--dc-btn-primary-hover);
+}
+
+.dc-btn-secondary {
+  background: var(--dc-btn-secondary);
+}
+
+.dc-btn-secondary:not(.dc-btn-static):hover {
+  background: var(--dc-btn-secondary-hover);
+}
+
+.dc-btn-success {
+  background: var(--dc-btn-success);
+}
+
+.dc-btn-success:not(.dc-btn-static):hover {
+  background: var(--dc-btn-success-hover);
+}
+
+.dc-btn-danger {
+  background: var(--dc-btn-danger);
+}
+
+.dc-btn-danger:not(.dc-btn-static):hover {
+  background: var(--dc-btn-danger-hover);
+}
+
+.dc-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-16);
+}
+
+/* Bot Message & Embed */
+.dc-message {
+  display: flex;
+  gap: var(--space-16);
+  padding: var(--space-16);
+}
+
+.dc-avatar {
+  width: var(--space-32);
+  height: var(--space-32);
+  border-radius: 9999px;
+  overflow: hidden;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--dc-blurple);
+  color: var(--dc-on-primary);
+  font-weight: 700;
+  font-size: var(--fs-16);
+}
+
+.dc-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dc-message-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-8);
+}
+
+.dc-username {
+  color: var(--dc-text-strong);
+  font-weight: 600;
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+}
+
+.dc-bot-tag {
+  padding: 0 var(--space-8);
+  border-radius: 4px;
+  background: var(--dc-blurple);
+  color: var(--dc-on-primary);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 700;
+}
+
+.dc-timestamp {
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  color: var(--dc-text-muted);
+}
+
+.dc-embed {
+  margin-top: var(--space-8);
+  background: var(--dc-surface-sidebar);
+  border: 1px solid var(--dc-border-subtle);
+  border-left: 4px solid var(--dc-blurple);
+  border-radius: 4px;
+  padding: var(--space-16);
+}
+
+.dc-embed.is-green {
+  border-left-color: var(--dc-green);
+}
+
+.dc-embed.is-warn {
+  border-left-color: var(--dc-yellow);
+}
+
+.dc-embed-title {
+  color: var(--dc-text-strong);
+  font-weight: 700;
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+  margin-bottom: var(--space-8);
+}
+
+.dc-embed-body {
+  font-size: var(--fs-14);
+  line-height: var(--lh-20);
+  color: var(--dc-text-normal);
+}
+
+/* Channel Sidebar */
+.dc-sidebar {
+  background: var(--dc-surface-sidebar);
+}
+
+.dc-server-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-16);
+  border-bottom: 1px solid var(--dc-border-subtle);
+  color: var(--dc-text-strong);
+  font-weight: 700;
+  font-size: var(--fs-16);
+  line-height: var(--lh-24);
+}
+
+.dc-category {
+  padding: var(--space-16) var(--space-16) var(--space-8);
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--dc-text-muted);
+}
+
+.dc-channel-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--space-8) var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.dc-channel {
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  border-radius: 4px;
+  color: var(--dc-text-muted);
+  font-family: inherit;
+  font-size: var(--fs-14);
+  line-height: var(--lh-20);
+  font-weight: 500;
+  text-align: left;
+}
+
+button.dc-channel {
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
+}
+
+button.dc-channel:hover {
+  background: var(--dc-surface-hover);
+  color: var(--dc-text-normal);
+  transform: translateX(2px);
+}
+
+.dc-channel.is-active {
+  background: var(--dc-surface-active);
+  color: var(--dc-text-strong);
+}
+
+.dc-channel-hash {
+  color: var(--dc-text-faint);
+  font-weight: 700;
+  width: var(--space-16);
+  text-align: center;
+}
+
+.dc-channel.is-active .dc-channel-hash {
+  color: var(--dc-text-muted);
+}
+
+.dc-badge-pill {
+  margin-left: auto;
+  font-size: var(--fs-12);
+  line-height: var(--lh-16);
+  font-weight: 600;
+  padding: 0 var(--space-8);
+  border-radius: 9999px;
+  background: var(--dc-surface-rail);
+  color: var(--dc-text-muted);
+}
+
+/* Role Chips */
+.dc-role {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--space-8);
+  background: var(--dc-surface-rail);
+  border: 1px solid var(--dc-border-subtle);
+  font-size: var(--fs-14);
+  line-height: var(--lh-20);
+  font-weight: 600;
+  color: var(--dc-text-strong);
+}
+
+.dc-role-dot {
+  width: var(--space-8);
+  height: var(--space-8);
+  border-radius: 9999px;
+}
+
+/* Code Pill */
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--fs-14);
+  line-height: var(--lh-20);
+  padding: 0 var(--space-8);
+  border-radius: 4px;
+  background: var(--dc-surface-rail);
+  border: 1px solid var(--dc-border-subtle);
+  color: var(--dc-text-strong);
+}
