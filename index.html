@@ -17,9 +17,13 @@
   <link rel="stylesheet" href="styles.css">
   <script>
     (() => {
-      const t = new URLSearchParams(window.location.search).get('t');
+      const params = new URLSearchParams(window.location.search);
+      const d = params.get('d');
+      if (params.get('c') === '1') {
+        document.documentElement.dataset.core = '1';
+      }
       const mq = window.matchMedia('(prefers-color-scheme: light)');
-      const override = t === 'l' ? 'light' : (t === 'd' ? 'dark' : null);
+      const override = d === '0' ? 'light' : (d === '1' ? 'dark' : null);
       const apply = () => {
         document.documentElement.dataset.theme = override || (mq.matches ? 'light' : 'dark');
       };
@@ -70,7 +74,11 @@
         <details class="accordion-item">
           <summary class="accordion-summary">
             <span class="accordion-title">Get verified</span>
-            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"
+                fill="none">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></span>
           </summary>
 
           <div class="accordion-body">
@@ -130,7 +138,11 @@
         <details class="accordion-item">
           <summary class="accordion-summary">
             <span class="accordion-title">Switch channels</span>
-            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"
+                fill="none">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></span>
           </summary>
 
           <div class="accordion-body">
@@ -210,7 +222,11 @@
         <details class="accordion-item">
           <summary class="accordion-summary">
             <span class="accordion-title">Find your Discord username</span>
-            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"
+                fill="none">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></span>
           </summary>
 
           <div class="accordion-body">
@@ -248,7 +264,11 @@
         <details class="accordion-item">
           <summary class="accordion-summary">
             <span class="accordion-title">Change your server nickname</span>
-            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"
+                fill="none">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></span>
           </summary>
 
           <div class="accordion-body">
@@ -281,6 +301,144 @@
                 <li>Enter your <strong>Nickname</strong> and click <strong>Save Changes</strong>.</li>
                 <li><strong>Quick shortcut:</strong> Type <code>/nick</code> in any chat channel, enter your new name,
                   and press Enter.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+
+        <!-- Core: Create an event channel -->
+        <details class="accordion-item is-core">
+          <summary class="accordion-summary">
+            <span class="accordion-title">Create an event channel</span>
+            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"
+                fill="none">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></span>
+          </summary>
+
+          <div class="accordion-body">
+            <div class="tip-callout">
+              Always use <code>/create-channel</code> instead of Discord’s <code>+</code> button—clicking <code>+</code>
+              creates a channel visible to your entire zone.
+            </div>
+
+            <div class="steps-list">
+              <article class="step-card">
+                <div class="step-body">
+                  <h3>Open <span class="in-mention">#💬-general</span> in the target zone</h3>
+                  <p>Run the command inside <span class="in-mention">#💬-general</span> (under that zone) so Discord’s
+                    <code>@</code> suggestions work for anchor names while the bot still knows which zone to use.
+                  </p>
+                </div>
+              </article>
+
+              <div class="step-arrow" aria-hidden="true">↓</div>
+
+              <article class="step-card">
+                <div class="step-body">
+                  <h3>Run <code>/create-channel</code></h3>
+                  <p>Enter <code>name</code> (e.g. <code>kodachadri-trek</code>) and <code>anchors</code> (select or
+                    type the event anchor <code>@mention</code>s or <code>@username</code>s). Anchors must already be in
+                    the server.
+                  </p>
+                </div>
+              </article>
+
+              <div class="step-arrow" aria-hidden="true">↓</div>
+
+              <article class="step-card">
+                <div class="step-body">
+                  <h3>Private channel is ready</h3>
+                  <p>Only your zone’s <strong>Core</strong> leads, you, the <strong>anchors</strong>, and
+                    <strong>InTrek Bot</strong> can see it. Zone leads and anchors also get <strong>Manage
+                      Permissions</strong> to add or remove people manually if needed.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+
+        <!-- Core: Adding members to event channel -->
+        <details class="accordion-item is-core">
+          <summary class="accordion-summary">
+            <span class="accordion-title">Adding members to event channel</span>
+            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"
+                fill="none">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></span>
+          </summary>
+
+          <div class="accordion-body">
+            <div class="tip-callout">
+              Only runs inside a private channel—for safety, the bot stops if <code>@everyone</code>,
+              <code>Member</code>, or a zone role can view the channel.
+            </div>
+
+            <div class="steps-list">
+              <article class="step-card">
+                <div class="step-body">
+                  <h3>Put the sheet in the InTrek Club folder</h3>
+                  <p>Keep the Google Sheet inside the <strong>InTrek Club</strong> Drive folder, and make sure it has
+                    an <strong>email</strong> column (mandatory).
+                  </p>
+                </div>
+              </article>
+
+              <div class="step-arrow" aria-hidden="true">↓</div>
+
+              <article class="step-card">
+                <div class="step-body">
+                  <h3>Run <code>/setup-channel</code> inside the channel</h3>
+                  <p>Open your private event channel and run <code>/setup-channel sheet-url:&lt;url&gt;</code>. Include
+                    <code>#gid=...</code> in the URL to pick a specific tab (otherwise it reads the first tab).
+                  </p>
+                </div>
+              </article>
+
+              <div class="step-arrow" aria-hidden="true">↓</div>
+
+              <article class="step-card">
+                <div class="step-body">
+                  <h3>Members are added automatically</h3>
+                  <p>All matching members get access right away, and the bot replies with a quick summary.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+
+        <!-- Core: Keep server setup safe -->
+        <details class="accordion-item is-core">
+          <summary class="accordion-summary">
+            <span class="accordion-title">Keep server setup safe</span>
+            <span class="accordion-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16"
+                fill="none">
+                <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg></span>
+          </summary>
+
+          <div class="accordion-body">
+            <div class="card">
+              <ul class="clean-list">
+                <li><strong>Don’t rename, move, or delete zone categories</strong> (<code>South</code>,
+                  <code>West</code>, <code>North</code>, <code>East</code>) or fixed channels (<span
+                    class="in-mention">#👋-start-here</span>, <span class="in-mention">#📣-announcements</span>, <span
+                    class="in-mention">#🛡️-core-team</span>, <span class="in-mention">#💬-general</span>, <span
+                    class="in-mention">#🌐-all-core-team</span>, <span class="in-mention">#🥷</span>, and city
+                  channels).
+                </li>
+                <li><strong>Never click “Sync Permissions”</strong> on a private event channel—it resets permissions and
+                  exposes the channel to the whole zone.</li>
+                <li><strong>Never remove <code>InTrek Bot</code></strong> from an event channel, or
+                  <code>/setup-channel</code> will stop working.
+                </li>
+                <li><strong>Keep the verify prompt pinned</strong> in <span class="in-mention">#👋-start-here</span>
+                  (only run <code>/setup-verify</code> inside <span class="in-mention">#👋-start-here</span> if it ever
+                  needs re-posting).</li>
               </ul>
             </div>
           </div>
